@@ -17,7 +17,6 @@ The image doubles as the video's poster, and is all that shows for people who pr
 
     const style = $derived(
         [
-            project.hasArticle && `view-transition-name: banner-${project.slug}`,
             project.bannerPosition && `object-position: ${project.bannerPosition}`,
             contain && `object-fit: contain; background: ${project.bannerBg ?? "#fff"}`,
         ]

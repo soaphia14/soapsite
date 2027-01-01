@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Meta from "../../components/Meta.svelte";
     import { dateLabel } from "$lib/projects";
     import BackHome from "../../components/BackHome.svelte";
     import Banner from "../../components/Banner.svelte";
@@ -12,15 +13,12 @@
     const links = $derived(project.links.filter((l) => l.url !== `/projects/${project.slug}`));
 </script>
 
-<svelte:head>
-    <title>{project.title} · Sophia Liu</title>
-    <meta name="description" content={project.summary.replace(/<[^>]+>/g, " ")} />
-</svelte:head>
+<Meta title="{project.title} · Sophia Liu" description={project.summary.replace(/<[^>]+>/g, " ")} />
 
 <BackHome />
 
 <article class="prose-page">
-    <Banner {project} class="mb-8 h-48 w-full rounded-2xl border border-white/10 object-cover sm:h-56" />
+    <Banner {project} class="mb-8 h-48 w-full rounded-md object-cover sm:h-56" />
 
     <SectionHeading>{project.title}</SectionHeading>
     <div class="mt-1 flex flex-wrap items-center gap-2">
@@ -30,7 +28,7 @@
         {/each}
     </div>
     {#if links.length}
-        <div class="mt-4 flex flex-wrap gap-2">
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {#each links as link}
                 <ProjectLink {link} />
             {/each}

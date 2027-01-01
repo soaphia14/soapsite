@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Meta from "../../components/Meta.svelte";
     import GalleryItem from "../../components/GalleryItem.svelte";
     const ogPics = [
         {
@@ -47,15 +48,17 @@
         {
             imgname: "pigeon.webp",
             title: "The Pigeon (Bots)",
-            spec: "freehanded (holy AP chem review book)",
+            spec: "freehanded!",
+        },
+        {
+            imgname: "frog.webp",
+            title: "Le Frog",
+            spec: "for a friend!",
         },
     ];
 </script>
 
-<svelte:head>
-    <title>Crocheting · Sophia Liu</title>
-    <meta name="description" content="Amigurumi and other crochet projects." />
-</svelte:head>
+<Meta title="Crocheting · Sophia Liu" description="Amigurumi and other crochet projects." />
 
 {#snippet gallery(pics: typeof ogPics)}
     <section class="mt-4 grid gap-5 sm:grid-cols-2">
@@ -71,8 +74,8 @@
 <h1>Crocheting</h1>
 <p>A homage to my original website (back in 2020).</p>
 
+<h2>The Crew</h2>
+{@render gallery(newPics)}
+
 <h2>The OGs</h2>
 {@render gallery(ogPics)}
-
-<h2>New Ones</h2>
-{@render gallery(newPics)}

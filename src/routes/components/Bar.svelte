@@ -34,7 +34,7 @@ Displays name, email, picture, and other links.
     });
 
     const iconBtn =
-        "grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-notwhite/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-soappink/40 hover:bg-soappink/10 hover:text-soappink";
+        "grid size-10 place-items-center text-notwhite/80 transition-colors hover:text-soappink";
 </script>
 
 <div
@@ -53,20 +53,12 @@ Displays name, email, picture, and other links.
     <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-darkfill/95"></div>
 
     <div class="relative z-10 flex flex-col items-center text-center">
-        <div
-            class="group rounded-full bg-gradient-to-br from-soappink to-soappink-strong/60 p-[3px] shadow-[0_0_40px_-8px_rgb(242_209_240/0.5)] transition-transform duration-500 hover:scale-105"
-        >
-            <img
-                src="/headshot.webp"
-                alt="Sophia Liu"
-                class="size-32 rounded-full border-4 border-darkfill bg-white object-cover"
-            />
-        </div>
+        <img src="/headshot.webp" alt="Sophia Liu" class="size-36 rounded-full bg-white object-cover" />
 
         <h1 class="mt-6 mb-1 text-4xl">Sophia Liu</h1>
         <p class="text-notwhite/80">CS @ Cornell</p>
 
-        <div class="mt-8 flex items-center gap-3">
+        <div class="mt-5 flex items-center gap-1">
             <a href="https://www.linkedin.com/in/sophia-liu-cs/" target="_blank" rel="noopener" class={iconBtn} aria-label="LinkedIn">
                 <Icon name="linkedin" />
             </a>
@@ -81,7 +73,7 @@ Displays name, email, picture, and other links.
         <button
             type="button"
             onclick={copyEmail}
-            class="mt-4 cursor-pointer text-sm text-notwhite/60 transition-colors hover:text-soappink"
+            class="mt-2 cursor-pointer text-sm text-notwhite/80 transition-colors hover:text-soappink"
         >
             sl3632 (at) cornell.edu
         </button>
@@ -93,7 +85,7 @@ Displays name, email, picture, and other links.
     {#if copied}
         <div
             transition:fly={{ y: 16, duration: 250 }}
-            class="flex items-center gap-2 rounded-full border border-soappink/30 bg-divfill/95 px-4 py-2 text-sm text-notwhite shadow-[0_10px_30px_-10px_rgb(242_209_240/0.4)] backdrop-blur"
+            class="flex items-center gap-2 rounded-md border border-white/10 bg-divfill px-4 py-2 text-sm text-notwhite"
         >
             <span class="text-soappink">✿</span> email copied!
         </div>

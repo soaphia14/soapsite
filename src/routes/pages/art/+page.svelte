@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Meta from "../../components/Meta.svelte";
     import GalleryItem from "../../components/GalleryItem.svelte";
 
     const songcember = [
@@ -67,10 +68,7 @@
         ]
 </script>
 
-<svelte:head>
-    <title>Art · Sophia Liu</title>
-    <meta name="description" content="Casual digital art, including my Songcember 2025 drawings." />
-</svelte:head>
+<Meta title="Art · Sophia Liu" description="Casual digital art, including my Songcember 2025 drawings." />
 
 <h1>Art</h1>
 <p>featuring: a very casual digital artist</p>

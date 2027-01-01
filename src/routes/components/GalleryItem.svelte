@@ -10,13 +10,13 @@
     }: { src: string; alt: string; square?: boolean; children?: Snippet } = $props();
 </script>
 
-<figure class="card group overflow-hidden">
+<figure class="card overflow-hidden">
     <div class="overflow-hidden bg-surface {square ? 'aspect-square' : ''}">
         <img
             {src}
             {alt}
             loading="lazy"
-            class="size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+            class="size-full object-cover"
         />
     </div>
     {#if children}

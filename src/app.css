@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-sans: "Carlito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-display: "Share Tech", ui-sans-serif, system-ui, sans-serif;
 	--font-hand: "Shadows Into Light", cursive;
 
@@ -64,14 +64,59 @@
 
 @layer components {
 	.card {
-		@apply rounded-2xl border border-white/8 bg-divfill/70 backdrop-blur-sm;
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 0.04),
-			0 8px 24px -12px rgb(0 0 0 / 0.5);
+		@apply rounded-md border border-white/10 bg-surface;
 	}
 
+	/* On hover the card lifts up-left and a solid shadow stays behind. The hover is on
+	   the still wrapper, so the card can't slip out from under the cursor and flicker. */
+	.lift {
+		position: relative;
+		isolation: isolate;
+	}
+	.lift::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+	.lift > .card {
+		transition:
+			transform 180ms ease-out,
+			box-shadow 180ms ease-out;
+	}
+	.lift:hover > .card {
+		transform: translate(-4px, -4px);
+		box-shadow: 6px 6px 0 rgb(242 209 240 / 0.3);
+	}
+	/* Pink line in the margin beside the lifted card */
+	.lift::after {
+		content: "";
+		position: absolute;
+		top: -4px;
+		bottom: 4px;
+		left: -14px;
+		width: 3px;
+		border-radius: 2px;
+		background: var(--color-soappink);
+		opacity: 0;
+		transform: translateX(-16px);
+		transition:
+			transform 180ms ease-out,
+			opacity 180ms ease-out;
+		pointer-events: none;
+	}
+	.lift:hover::after {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* Small inline label; neighbours are separated by a dot */
 	.pill {
-		@apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-0.5 text-sm text-notwhite/80;
+		@apply text-sm text-muted;
+	}
+	.pill + .pill::before {
+		content: "·";
+		@apply mr-2 text-muted;
 	}
 
 	.muted {
@@ -90,36 +135,12 @@
 	}
 	.prose-page img,
 	.prose-page video {
-		@apply rounded-xl;
+		@apply rounded-md;
 	}
 	/* Markdown links in articles */
 	.prose-page p > a,
 	.prose-page li > a {
 		@apply text-soappink underline decoration-soappink/40 underline-offset-4 hover:decoration-soappink;
-	}
-
-	/* Cursor-following glow (see src/lib/spotlight.ts) */
-	.spotlight {
-		position: relative;
-		isolation: isolate;
-	}
-	.spotlight::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: inherit;
-		background: radial-gradient(
-			22rem circle at var(--mx, 50%) var(--my, 50%),
-			rgb(242 209 240 / 0.09),
-			transparent 60%
-		);
-		opacity: 0;
-		transition: opacity 300ms;
-		pointer-events: none;
-	}
-	.spotlight:hover::before {
-		opacity: 1;
 	}
 
 	/* Squiggle under section headings (see SectionHeading.svelte) */
@@ -139,37 +160,6 @@
 
 }
 
-/* Soft accent glow behind the content */
-.bg-glow {
-	background:
-		radial-gradient(60rem 30rem at 100% 0%, rgb(242 209 240 / 0.07), transparent 60%),
-		radial-gradient(40rem 30rem at 0% 100%, rgb(120 140 220 / 0.05), transparent 60%);
-}
-
-/* Page transitions (View Transitions API, wired up in +layout.svelte) */
-@keyframes vt-fade-out {
-	to {
-		opacity: 0;
-		transform: translateY(-6px);
-	}
-}
-@keyframes vt-fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-}
-::view-transition-old(root) {
-	animation: 180ms ease-in both vt-fade-out;
-}
-::view-transition-new(root) {
-	animation: 320ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both vt-fade-in;
-}
-::view-transition-group(*) {
-	animation-duration: 400ms;
-	animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
@@ -178,9 +168,15 @@
 		stroke-dashoffset: 0;
 		transition: none;
 	}
-	::view-transition-group(*),
-	::view-transition-old(*),
-	::view-transition-new(*) {
-		animation: none !important;
+	.lift > .card,
+	.lift::after {
+		transition: none;
+	}
+	.lift:hover > .card {
+		transform: none;
+	}
+	.lift::after {
+		top: 0;
+		bottom: 0;
 	}
 }

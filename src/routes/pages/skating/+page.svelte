@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Meta from "../../components/Meta.svelte";
     import Icon from "$lib/Icon.svelte";
 
     interface SkatingYear {
@@ -35,7 +36,9 @@
             date: "2024",
             links: [
                 { event: "Morris Open RW", url: "https://youtu.be/iHNuisNEG_M"},
-                { event: "Morris Open TR", url: "https://youtu.be/ZJoVwk6lRK0"}
+                { event: "Morris Open TR", url: "https://youtu.be/ZJoVwk6lRK0"},
+                { event: "Chesapeake RW", url: "https://youtu.be/htBIBbJogU8" },
+                { event: "Chesapeake TR", url: "https://youtu.be/98RCbOegRsg" },
             ]
         },
         {
@@ -156,10 +159,7 @@
     ].reverse(); // so it's from earliest to latest
 </script>
 
-<svelte:head>
-    <title>Figure Skating · Sophia Liu</title>
-    <meta name="description" content="My figure skating videos over the years: synchronized skating and solo ice dance." />
-</svelte:head>
+<Meta title="Figure Skating · Sophia Liu" description="My figure skating videos over the years: synchronized skating and solo ice dance." />
 
 {#snippet seasons(vids: SkatingYear[])}
     <ol class="relative mt-6 space-y-4 border-l border-white/10 pl-6">
@@ -193,13 +193,13 @@
                         </ul>
                     {/if}
                     {#if vid.links?.length}
-                        <div class="mt-3 flex flex-wrap gap-2">
+                        <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                             {#each vid.links as link}
                                 <a
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener"
-                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-notwhite/80 transition-all hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300"
+                                    class="inline-flex items-center gap-1.5 text-sm text-notwhite/80 underline decoration-white/25 underline-offset-4 hover:text-red-300"
                                 >
                                     <Icon name="youtube" class="size-4" />
                                     {link.event}
@@ -221,13 +221,13 @@
             For my brief skating history: Freestyle (once upon a time) → Synchro → Solo Dance
             → Collegiate Solo Dance
         </p>
-        <p class="mt-6 mb-2 text-sm tracking-widest text-muted uppercase">Achievements</p>
+        <p class="mt-6 mb-2 font-display text-xl text-soappink">Achievements</p>
         <dl class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-2">
             {#each achievements as group}
-                <dt class="text-sm text-muted">{group.label}</dt>
-                <dd class="flex flex-wrap gap-1.5">
+                <dt class="text-muted">{group.label}</dt>
+                <dd class="flex flex-wrap gap-2">
                     {#each group.items as item}
-                        <span class="pill">{item}</span>
+                        <span class="pill text-[1em]! text-notwhite!">{item}</span>
                     {/each}
                 </dd>
             {/each}
@@ -236,7 +236,7 @@
     <img
         src="/skating/me.webp"
         alt="Sophia at the ice rink"
-        class="w-48 rotate-2 rounded-2xl border-4 border-white/90 shadow-[0_12px_30px_-10px_rgb(0_0_0/0.6)] transition-transform duration-300 hover:rotate-0 hover:scale-[1.03] sm:w-52"
+        class="w-48 rotate-2 border-4 border-white/90 sm:w-52"
     />
 </div>
 
