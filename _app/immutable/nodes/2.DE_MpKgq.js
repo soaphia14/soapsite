@@ -1,0 +1,1 @@
+import"../chunks/DsnmJJEf.js";import{f as i,a as n,s as p,e as c,b as l,d as m,r as d}from"../chunks/CepRt7xR.js";import{B as f}from"../chunks/DIHeA2MO.js";var v=i('<!> <article class="prose-page"><!></article>',1);function b(o,s){var a=v(),r=n(a);f(r);var e=p(r,2),t=m(e);c(t,()=>s.children),d(e),l(o,a)}export{b as component};

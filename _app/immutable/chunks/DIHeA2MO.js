@@ -1,0 +1,1 @@
+import"./DsnmJJEf.js";import"./iUwyuxC_.js";import{f as r,d as o,b as s,D as m,r as i}from"./CepRt7xR.js";import{I as n}from"./Cn7aFXvc.js";var p=r('<a href="/" class="mb-8 inline-flex items-center gap-1.5 text-sm text-muted hover:text-soappink"><!> Home</a>');function d(a){var e=p(),t=o(e);n(t,{name:"arrow-left",class:"size-4"}),m(),i(e),s(a,e)}export{d as B};
